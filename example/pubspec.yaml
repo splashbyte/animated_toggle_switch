@@ -16,6 +16,8 @@ dependencies:
     path: ..
   url_launcher: ^6.3.2
 
+  material_ui: any
+  cupertino_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

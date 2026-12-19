@@ -1,7 +1,7 @@
 // This switch is inspired by https://pub.dev/packages/load_switch
 
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LoadSwitch extends StatefulWidget {
   const LoadSwitch({super.key});

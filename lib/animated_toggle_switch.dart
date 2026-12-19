@@ -4,10 +4,10 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:animated_toggle_switch/src/test_keys.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'src/animations.dart';
 part 'src/cursors.dart';
