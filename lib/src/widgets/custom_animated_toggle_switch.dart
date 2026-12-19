@@ -566,7 +566,6 @@ class _CustomAnimatedToggleSwitchState<T>
 
   @override
   Widget build(BuildContext context) {
-    double spacing = widget.spacing;
     final textDirection = widget.textDirection ?? _textDirectionOf(context);
     final loadingValue = _animationInfo.loading ? 1.0 : 0.0;
     final privateIndicatorAppearingAnimation =
@@ -623,6 +622,7 @@ class _CustomAnimatedToggleSwitchState<T>
                     padding: widget.padding,
                     child: LayoutBuilder(
                       builder: (context, constraints) {
+                        double spacing = widget.spacing;
                         double height = constraints.maxHeight;
                         assert(
                             constraints.maxWidth.isFinite ||

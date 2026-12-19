@@ -5,6 +5,54 @@ import 'package:flutter_test/flutter_test.dart';
 import 'helper.dart';
 
 void main() {
+  for (final current in [0, 1]) {
+    for (final spacing in [0.0, double.infinity]) {
+      testWidgets(
+        'Indicator keeps its size and position on resize '
+        '(current: $current, spacing: $spacing)',
+        (tester) async {
+          final width = ValueNotifier(600.0);
+          addTearDown(width.dispose);
+          const indicatorKey = ValueKey('resize-indicator');
+          const switchKey = ValueKey('resize-switch');
+
+          await tester.pumpWidget(TestWrapper(
+            child: ValueListenableBuilder<double>(
+              valueListenable: width,
+              builder: (context, width, child) =>
+                  SizedBox(width: width, child: child),
+              child: CustomAnimatedToggleSwitch<int>(
+                key: switchKey,
+                current: current,
+                values: const [0, 1],
+                indicatorSize: const Size(47.0, 47.0),
+                spacing: spacing,
+                iconBuilder: (context, local, global) => const SizedBox(),
+                foregroundIndicatorBuilder: (context, global) =>
+                    const SizedBox.expand(key: indicatorKey),
+              ),
+            ),
+          ));
+          await tester.pumpAndSettle();
+
+          for (final newWidth in [600.0, 300.0, 450.0, 600.0, 300.0]) {
+            width.value = newWidth;
+            await tester.pumpAndSettle();
+
+            final indicator = tester.getRect(find.byKey(indicatorKey));
+            final toggle = tester.getRect(find.byKey(switchKey));
+            expect(indicator.width, closeTo(47.0, 0.001));
+            expect(
+              current == 0 ? indicator.left : indicator.right,
+              closeTo(current == 0 ? toggle.left : toggle.right, 0.001),
+            );
+            expect(tester.takeException(), isNull);
+          }
+        },
+      );
+    }
+  }
+
   defaultTestAllSwitches(
     'Switch overflows with FittingMode.none',
     (tester, buildSwitch, type, values) async {
